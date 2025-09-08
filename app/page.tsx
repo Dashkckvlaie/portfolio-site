@@ -90,7 +90,7 @@ export default function Home() {
 
       {/* CTA */}
       <section id="cta" className="section-reveal visible px-6 py-20 max-w-5xl mx-auto text-center">
-        <h2 className="text-3xl sm:text-5xl font-bold gradient-text glow-text mb-4">Let's Innovate Together</h2>
+        <h2 className="text-3xl sm:text-5xl font-bold gradient-text glow-text mb-4">Let&apos;s Innovate Together</h2>
         <p className="text-muted-foreground mb-8">Ready to transform your ideas with AI automation and consulting?</p>
         <div className="flex items-center justify-center gap-4">
           <a className="btn-glow glow-amber rounded-md px-5 py-3 bg-primary text-primary-foreground" href="mailto:msziean1853@gmail.com">Start a Conversation</a>
