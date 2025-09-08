@@ -1,42 +1,349 @@
+@import "tailwindcss";
+@source "./**/*.{js,ts,jsx,tsx,mdx}";
+/* Removed: @import "tw-animate-css"; */
+
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Updated color tokens to black, purple, and dark blue theme */
+  --background: oklch(0.04 0.03 250); /* Deep black with dark blue tint */
+  --foreground: oklch(0.95 0.05 300); /* Light purple-white text */
+  --card: oklch(0.07 0.04 250); /* Dark blue-purple card background */
+  --card-foreground: oklch(0.9 0.08 300); /* Light purple text */
+  --popover: oklch(0.04 0.03 250); /* Dark blue-purple popover */
+  --popover-foreground: oklch(0.9 0.08 300); /* Light purple text */
+  --primary: oklch(0.6 0.2 270); /* Bright purple primary */
+  --primary-foreground: oklch(0.95 0.05 300); /* Light text on primary */
+  --secondary: oklch(0.55 0.15 65); /* Amber accent */
+  --secondary-foreground: oklch(0.05 0.02 270); /* Dark text on secondary */
+  --muted: oklch(0.08 0.03 250); /* Dark blue-purple muted */
+  --muted-foreground: oklch(0.7 0.05 300); /* Medium purple text */
+  --accent: oklch(0.55 0.15 65); /* Amber accent */
+  --accent-foreground: oklch(0.05 0.02 270); /* Dark text on accent */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0.05 300);
+  --border: oklch(0.12 0.06 250); /* Dark blue border */
+  --input: oklch(0.07 0.04 250); /* Dark blue-purple input */
+  --ring: oklch(0.6 0.2 270 / 0.5); /* Purple focus ring with opacity */
+  --chart-1: oklch(0.55 0.2 260); /* Indigo */
+  --chart-2: oklch(0.55 0.15 65); /* Amber */
+  --chart-3: oklch(0.7 0.15 160); /* Green */
+  --chart-4: oklch(0.65 0.15 85); /* Yellow */
+  --chart-5: oklch(0.577 0.245 27.325); /* Red */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.04 0.03 250);
+  --sidebar-foreground: oklch(0.9 0.08 300);
+  --sidebar-primary: oklch(0.07 0.04 250);
+  --sidebar-primary-foreground: oklch(0.9 0.08 300);
+  --sidebar-accent: oklch(0.55 0.15 65);
+  --sidebar-accent-foreground: oklch(0.05 0.02 270);
+  --sidebar-border: oklch(0.12 0.06 250);
+  --sidebar-ring: oklch(0.6 0.2 270 / 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  /* Updated dark mode tokens to maintain black, purple, and dark blue theme */
+  --background: oklch(0.02 0.03 250); /* Even darker background with blue tint */
+  --foreground: oklch(0.98 0.05 300); /* Brighter light text */
+  --card: oklch(0.05 0.04 250); /* Darker blue-purple card */
+  --card-foreground: oklch(0.95 0.08 300); /* Brighter purple text */
+  --popover: oklch(0.02 0.03 250);
+  --popover-foreground: oklch(0.98 0.05 300);
+  --primary: oklch(0.65 0.25 270); /* Brighter purple for dark mode */
+  --primary-foreground: oklch(0.02 0.03 250);
+  --secondary: oklch(0.65 0.18 65); /* Brighter amber */
+  --secondary-foreground: oklch(0.02 0.03 250);
+  --muted: oklch(0.06 0.03 250);
+  --muted-foreground: oklch(0.75 0.05 300);
+  --accent: oklch(0.65 0.18 65);
+  --accent-foreground: oklch(0.02 0.03 250);
+  --destructive: oklch(0.6 0.25 25);
+  --destructive-foreground: oklch(0.98 0.05 300);
+  --border: oklch(0.1 0.06 250);
+  --input: oklch(0.05 0.04 250);
+  --ring: oklch(0.65 0.25 270 / 0.5);
+  --chart-1: oklch(0.65 0.25 260);
+  --chart-2: oklch(0.65 0.18 65);
+  --chart-3: oklch(0.75 0.18 160);
+  --chart-4: oklch(0.7 0.18 85);
+  --chart-5: oklch(0.6 0.25 25);
+  --sidebar: oklch(0.04 0.03 250);
+  --sidebar-foreground: oklch(0.95 0.08 300);
+  --sidebar-primary: oklch(0.65 0.25 270);
+  --sidebar-primary-foreground: oklch(0.02 0.03 250);
+  --sidebar-accent: oklch(0.1 0.06 250);
+  --sidebar-accent-foreground: oklch(0.95 0.08 300);
+  --sidebar-border: oklch(0.1 0.06 250);
+  --sidebar-ring: oklch(0.65 0.25 270 / 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Added custom animations and glow effects for the AI portfolio */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
   }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(147, 51, 234, 0.6), 0 0 40px rgba(147, 51, 234, 0.3);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Added pulsing particle animation */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Added scrolling reveal animation */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+/* Added new animation classes for enhanced effects */
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.8s ease-out;
+}
+
+/* Enhanced glow effects with dark blue accents */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-effect:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6), 0 0 40px rgba(147, 51, 234, 0.3);
+}
+
+/* Updated glow colors to include dark blue */
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+}
+
+.glow-cyan:hover {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6), 0 0 35px rgba(147, 51, 234, 0.4);
+}
+
+.glow-amber {
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+  transition: all 0.3s ease;
+}
+
+.glow-amber:hover {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.6), 0 0 35px rgba(245, 158, 11, 0.4);
+}
+
+/* Updated glowing border with dark blue gradient */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.6), rgba(147, 51, 234, 0.6), transparent);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Enhanced gradient text with dark blue, purple and amber */
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6, #9333ea, #f59e0b, #a855f7);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.glow-text {
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.3)) drop-shadow(0 0 15px rgba(147, 51, 234, 0.2));
+}
+
+/* Added particle system styles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Added section reveal animations */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Enhanced card hover effects with dark blue glow */
+.card-hover {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+/* Added glowing button effects */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-glow:hover::before {
+  left: 100%;
 }
